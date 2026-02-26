@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS STORE — Oyun Dünyası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;0,800;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ CUSTOM CURSOR ══ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/>
+        <line x1="12" y1="2" x2="12" y2="22"/>
+        <line x1="2" y1="8.5" x2="22" y2="8.5"/>
+        <line x1="2" y1="15.5" x2="22" y2="15.5"/>
+      </svg>
+      NEXUS
+    </a>
+
+    <div class="nav-links">
+      <button class="nav-btn active" data-section="store">Mağaza</button>
+      <button class="nav-btn" data-section="library">Kütüphane</button>
+      <button class="nav-btn" data-section="community">Topluluk</button>
+      <button class="nav-btn">Haberler</button>
+      <button class="nav-btn">Destek</button>
+    </div>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Oyun ara..." autocomplete="off" />
+      </div>
+      <div class="wallet-pill">
+        <span class="wallet-icon">💎</span>
+        <span class="wallet-amount" id="walletAmt">₺1.250,00</span>
+      </div>
+      <button class="nav-icon-btn" id="cartBtn" title="Sepet">
+        🛒
+        <span class="nav-badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-icon-btn" title="Profil">👤</button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO CAROUSEL ══ -->
+  <section class="hero" id="heroSection">
+    <div class="hero-slides" id="heroSlides"></div>
+    <button class="hero-nav prev" id="prevBtn">&#8249;</button>
+    <button class="hero-nav next" id="nextBtn">&#8250;</button>
+    <div class="hero-indicators" id="heroIndicators"></div>
+  </section>
+
+  <!-- ══ LIVE TICKER ══ -->
+  <div class="ticker">
+    <div class="ticker-label">⚡ CANLI</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
+
+  <!-- ══ CATEGORY STRIP ══ -->
+  <div class="cat-strip" id="catStrip"></div>
+
+  <!-- ══ FEATURED ROW ══ -->
+  <section class="section" id="store">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-bar"></span>Öne Çıkanlar</h2>
+      <button class="sec-link">Tümünü Gör →</button>
+    </div>
+    <div class="featured-row" id="featuredRow"></div>
+  </section>
+
+  <!-- ══ OFFERS BANNER ══ -->
+  <div class="offers-banner">
+    <div class="offers-glow"></div>
+    <div class="offers-text">
+      <div class="offers-eyebrow">
+        <span class="pulse-dot"></span>
+        Haftalık Fırsatlar Aktif
+      </div>
+      <h2 class="offers-title">Yılın En Büyük<br><em>Oyun İndirimi</em></h2>
+      <p class="offers-sub">Seçili 200+ oyunda %90'a varan indirimler. Her gün yeni fırsatlar ekleniyor.</p>
+      <div class="offers-countdown" id="countdown"></div>
+    </div>
+    <div class="offers-emoji-wall" id="emojiWall"></div>
+  </div>
+
+  <!-- ══ MAIN STORE GRID ══ -->
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-bar"></span>Tüm Oyunlar</h2>
+      <div class="sec-controls">
+        <select class="sort-select" id="sortSelect">
+          <option value="default">Varsayılan</option>
+          <option value="price-asc">Fiyat ↑</option>
+          <option value="price-desc">Fiyat ↓</option>
+          <option value="rating">En İyi Puan</option>
+          <option value="new">En Yeni</option>
+        </select>
+        <button class="view-toggle active" id="gridViewBtn" title="Grid">⊞</button>
+        <button class="view-toggle" id="listViewBtn" title="Liste">☰</button>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" data-genre="hepsi">Tümü</button>
+      <button class="filter-chip" data-genre="aksiyon">⚔️ Aksiyon</button>
+      <button class="filter-chip" data-genre="rpg">🧙 RPG</button>
+      <button class="filter-chip" data-genre="strateji">♟️ Strateji</button>
+      <button class="filter-chip" data-genre="korku">👻 Korku</button>
+      <button class="filter-chip" data-genre="spor">⚽ Spor</button>
+      <button class="filter-chip" data-genre="simülasyon">🚀 Simülasyon</button>
+      <button class="filter-chip" data-genre="indirimli">🔥 İndirimli</button>
+    </div>
+
+    <div class="game-grid" id="gameGrid"></div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">NEXUS<span>.</span></div>
+        <p class="footer-tagline">Oyun dünyasının en büyük dijital mağazası. Güvenli, hızlı, kesintisiz.</p>
+        <div class="footer-social">
+          <a href="#">Twitter</a>
+          <a href="#">Discord</a>
+          <a href="#">Reddit</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Mağaza</p>
+        <ul>
+          <li><a href="#">Yeni Çıkanlar</a></li>
+          <li><a href="#">Özel Fırsatlar</a></li>
+          <li><a href="#">En Çok Satanlar</a></li>
+          <li><a href="#">Yakında Çıkacaklar</a></li>
+          <li><a href="#">Ücretsiz Oyunlar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Destek</p>
+        <ul>
+          <li><a href="#">Yardım Merkezi</a></li>
+          <li><a href="#">İade Politikası</a></li>
+          <li><a href="#">Hesap Güvenliği</a></li>
+          <li><a href="#">Ödeme Yöntemleri</a></li>
+          <li><a href="#">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Topluluk</p>
+        <ul>
+          <li><a href="#">Forum</a></li>
+          <li><a href="#">İncelemeler</a></li>
+          <li><a href="#">Rehberler</a></li>
+          <li><a href="#">Etkinlikler</a></li>
+          <li><a href="#">Geliştirici Ol</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Nexus Store. Tüm hakları saklıdır.</span>
+      <span>Türkiye · TR · ₺</span>
+    </div>
+  </footer>
+
+  <!-- ══ CART SIDEBAR ══ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-side" id="cartSide">
+    <div class="cart-head">
+      <span class="cart-title">// SEPETİM</span>
+      <div class="cart-head-actions">
+        <button class="clear-cart-btn" id="clearCartBtn">Temizle</button>
+        <button class="cart-close-btn" id="cartCloseBtn">✕</button>
+      </div>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot">
+      <div class="cart-row"><span>Oyun Sayısı</span><span id="cCount">—</span></div>
+      <div class="cart-row"><span>Normal Fiyat</span><span id="cOriginal">—</span></div>
+      <div class="cart-row savings-row"><span>💚 Tasarruf</span><span id="cSavings">—</span></div>
+      <div class="cart-total-row">
+        <span>TOPLAM</span>
+        <span class="cart-total-amount" id="cTotal">0₺</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">🎮 Satın Al &amp; Oyna</button>
+      <button class="cont-btn" id="contBtn">Alışverişe Devam</button>
+    </div>
+  </aside>
+
+  <!-- ══ GAME DETAIL MODAL ══ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="gameModal"></div>
+  </div>
+
+  <!-- ══ TOAST ══ -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon"></span>
+    <div class="toast-text">
+      <div class="toast-title" id="toastTitle"></div>
+      <div class="toast-sub" id="toastSub"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
